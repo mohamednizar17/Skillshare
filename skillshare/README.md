@@ -1,5 +1,7 @@
  # SkillShare: Local Skill Exchange Platform
-Django REST Framework, MySQL, React and Bootstrap. Code Piolet individual project.
+Django REST Framework, MySQL, React and Bootstrap.
+
+Implemented capabilities, API routes, rollout rules, and known production gaps: [docs/MASTER_PROMPT.md](docs/MASTER_PROMPT.md).
 
 ## Setup (Python 3.10+, Node 18+, MySQL 8)
 1. In MySQL: `CREATE DATABASE skillshare CHARACTER SET utf8mb4;`
@@ -16,10 +18,17 @@ Django REST Framework, MySQL, React and Bootstrap. Code Piolet individual projec
 
 4. Frontend (second terminal): `cd frontend`, `npm install`, `npm run dev`, open http://localhost:5173
 
-Tests: `python manage.py test core`
+Tests (from `backend/`): `python manage.py test core`
+
+Optional local sample content: from `backend/`, run `python manage.py seed_demo`. This creates or refreshes sample profiles, skill listings, an accepted exchange with messages, circle membership, and event registration. Sign in as `maya.chen` with password `SkillShare!2026`; the other generated sample accounts use the same password. These shared credentials are for local showcasing only—do not seed this content on a public deployment.
+
+The current MVP runs with SQLite when `DB_NAME` is unset. MySQL 8 can be selected with the environment variables above. Run migrations after pulling changes: `python manage.py migrate`.
 
 ## API
-`/api/register/`, `/api/login/`, `/api/me/`, `/api/skills/?q=&level=`, `/api/requests/`, `/api/messages/`, `/api/stats/` (staff)
+
+Core endpoints: `/api/register/`, `/api/login/`, `/api/me/`, `/api/skills/?q=&level=&category=&mode=&delivery=`, `/api/requests/`, `/api/messages/`, `/api/reviews/`, `/api/reports/`, `/api/disputes/`, `/api/circles/`, `/api/events/`, `/api/stats/` (staff).
+
+Additional endpoints: `/api/users/<id>/public/`, `/api/users/<id>/trust/`, `/api/v2/credits/`, `/api/v2/credits/settle/`, `/api/v2/credits/adjust/` (staff), `/api/v2/ai/draft-skill/`, and `/api/v2/ai/risk-check/`.
 
 ## Demonstration
 1. Register Asha, set a location, add a skill, edit it.
